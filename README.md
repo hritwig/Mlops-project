@@ -183,4 +183,4 @@ kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml
 | CI on every push | `.github/workflows/ci.yml` |
 
 odels/model.joblib` and `reports/findings.yaml` are produced artefacts:
-commit them once, whoever's step regenerates them last.
+commit them once, whoever's step regenerates them last
