@@ -1,0 +1,53 @@
+group_id: G244
+problem_id: MP146
+data_issues:
+  leaking_column:
+    present: false
+    column: null
+  unit_mixup:
+    present: true
+    column: cooked_kg
+    group_value: Boys Hostel 1
+    factor: 1000.0
+  sentinel_value:
+    present: false
+    column: null
+    value: null
+    count: null
+  duplicate_rows:
+    present: true
+    count: 51
+  stuck_sensor:
+    present: true
+    column: attendance_pct
+    start_date: '2026-02-25'
+    end_date: '2026-03-16'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: true
+    column: meal
+    true_levels: 3
+tracking:
+  experiment_name: mp146-mess-waste
+  best_run_id: 05b7add2a706461fb25fcac0f9583be9
+  registered_model_name: mp146-waste-model
+  champion_version: 2
+monitoring:
+  psi:
+    students_registered: 0.0455
+    attendance_pct: 0.0643
+    menu_rating: 0.0445
+    temp_c: 0.0193
+    cooked_kg: 0.0269
+    plate_size_cm: 3.6645
+  most_drifted_feature: plate_size_cm
+  mae_by_group:
+    Boys Hostel 1: 18.54
+    Boys Hostel 2: 2.04
+    Girls Hostel: 1.81
+  worst_served_group: Boys Hostel 1
+  mae_v1_on_check: 9.2775
+  mae_v2_on_check: 4.9135
+  decision: promote

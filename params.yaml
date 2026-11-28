@@ -1,0 +1,67 @@
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  model: models/model.joblib
+  predictions: predictions/holdout_predictions.csv
+  findings: reports/findings.yaml
+  reports_dir: reports
+
+target: waste_kg
+date_column: date
+group_column: hostel
+
+features:
+  numeric:
+    - students_registered
+    - attendance_pct
+    - menu_rating
+    - temp_c
+    - cooked_kg
+    - plate_size_cm
+  categorical:
+    - meal
+    - hostel
+
+cleaning:
+  # kind: unit_mixup -- Boys Hostel 1 typed cooked_kg in grams
+  unit_mixup_column: cooked_kg
+  unit_mixup_group: Boys Hostel 1
+  unit_mixup_factor: 1000.0
+  # kind: stuck_sensor -- attendance_pct frozen for three weeks.
+  # The rows are kept: 93% is a possible attendance, so the value is not
+  # impossible, only uninformative. Deleting three weeks would lose real meals.
+  stuck_sensor_column: attendance_pct
+  stuck_sensor_value: 93
+  stuck_sensor_start: "2026-02-25"
+  stuck_sensor_end: "2026-03-16"
+  drop_target_typos: true        # no-op here: the check found no target typos
+
+model:
+  # candidates tracked in MLflow; the best one becomes v1
+  candidates:
+    linear: linear
+    ridge: ridge
+    gradient_boosting: gradient_boosting
+  ridge_alpha: 1.0
+  hgb_max_iter: 300
+  hgb_learning_rate: 0.05
+  test_size: 0.2
+  random_state: 42
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp146-mess-waste
+  registered_model_name: mp146-waste-model
+  champion_alias: champion
+
+monitoring:
+  psi_bins: 10
+  psi_epsilon: 0.0001
+  train_fraction_of_later: 0.7
+  promotion_min_improvement: 0.12   # promote v2 only if MAE >= 12% lower
+
+service:
+  model_path: models/model.joblib
+  max_plate_size_cm: 45
+  min_temp_c: 4

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp146-svc
+  labels:
+    app: mp146-api
+    problem: mp146
+    group: g244
+spec:
+  type: ClusterIP
+  selector:
+    app: mp146-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8000
