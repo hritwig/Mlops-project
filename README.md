@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # MP146 — Hostel Mess Food Waste (Patna)
 
 **Group G244** · **Problem MP146** · SCSE3040 MLOps mini project · Faculty: Upasna Joshi · Batch 56
@@ -185,6 +184,3 @@ kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml
 
 odels/model.joblib` and `reports/findings.yaml` are produced artefacts:
 commit them once, whoever's step regenerates them last.
-=======
-# Mlops-project
->>>>>>> 87f1bc772f7c56ce2f600f27b99cc9f761866a88
