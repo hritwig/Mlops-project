@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from messwaste.data_checks import canonicalise  # noqa: E402
 from messwaste.features import build_features, feature_names  # noqa: E402
 from messwaste.logging_conf import configure_logging, log_event  # noqa: E402
-
+1
 PARAMS = yaml.safe_load((ROOT / "params.yaml").read_text(encoding="utf-8"))
 MODEL_PATH = ROOT / PARAMS["service"]["model_path"]
 MAX_PLATE_CM = float(PARAMS["service"]["max_plate_size_cm"])
